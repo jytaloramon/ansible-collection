@@ -76,13 +76,19 @@
     loop_var: dir
     label: "{{ dir.path }}"
 
-- name: Deploy Vault configuration file
+- name: Deploy configuration file
   ansible.builtin.template:
-    src: templates/vault.hcl.j2
-    dest: "{{ hashicorp_vault_dir.conf }}/vault.hcl"
+    src: "templates/{{ filename }}.j2"
+    dest: "{{ hashicorp_vault_dir.conf }}/{{ filename }}"
     owner: "{{ hashicorp_vault_root_user.uid }}"
     group: "{{ hashicorp_vault_user.gid }}"
     mode: "0640"
+  loop:
+    - vault.hcl
+    - vault.env
+  loop_control:
+    loop_var: filename
+    label: "{{ filename }}"
 
 - name: Create Systemd directory - Override
   ansible.builtin.file:
