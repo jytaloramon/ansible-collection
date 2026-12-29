@@ -1,6 +1,6 @@
 - name: Include vars - Config
   ansible.builtin.include_vars:
-    file: "{{ hashicorp_vault_config.config_file | default('empty.yaml') }}"
+    file: "{{ hashicorp_vault_config.config_file }}"
     name: hc_vault_iconfig
 
 - name: Set OS facts
