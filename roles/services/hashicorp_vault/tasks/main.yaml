@@ -80,9 +80,9 @@
   ansible.builtin.template:
     src: "templates/{{ filename }}.j2"
     dest: "{{ hashicorp_vault_dir.conf }}/{{ filename }}"
-    owner: "{{ hashicorp_vault_root_user.uid }}"
+    owner: "{{ hashicorp_vault_user.uid }}"
     group: "{{ hashicorp_vault_user.gid }}"
-    mode: "0640"
+    mode: "0600"
   loop:
     - vault.hcl
     - vault.env
